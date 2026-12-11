@@ -1,0 +1,10 @@
+# Versões antigas: ficam só no PC (o histórico do Git cumpre esse papel)
+9-legado/
+
+# Gerados pelo build.ps1 a cada execução
+**/4-gerador/q3.txt
+**/4-gerador/firstlogon.ps1
+
+# Lixo do Windows
+Thumbs.db
+desktop.ini

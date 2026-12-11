@@ -1,0 +1,214 @@
+<div align="center">
+
+# 🧼 Windows Clean
+
+**Formate o PC e já saia com um Windows limpo, rápido e privado. Sem clicar em nada.**
+
+Um arquivo `autounattend.xml` que instala e configura o **Windows 11 Pro** ou o **Windows 10 Pro** sozinho:<br>
+sem bloat, sem IA, sem propaganda, com menos coisa em segundo plano e ajustes pensados para programar e jogar.
+
+![Windows 11](https://img.shields.io/badge/Windows%2011-Pro-0078D4?logo=windows11&logoColor=white)
+![Windows 10](https://img.shields.io/badge/Windows%2010-Pro%2022H2-0078D4?logo=windows&logoColor=white)
+![Testado em VM](https://img.shields.io/badge/testado-em%20VM-2ea44f)
+![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)
+![Idioma](https://img.shields.io/badge/docs-pt--BR-009c3b)
+
+### [✨ Ver todas as funcionalidades →](FUNCIONALIDADES.md)
+
+</div>
+
+---
+
+## 📑 Sumário
+
+- [O que é](#-o-que-é)
+- [Destaques](#-destaques)
+- [Escolha a sua versão](#-escolha-a-sua-versão)
+- [Como usar (passo a passo)](#-como-usar-passo-a-passo)
+- [O que acontece durante a instalação](#-o-que-acontece-durante-a-instalação)
+- [Atalhos que aparecem na área de trabalho](#-atalhos-que-aparecem-na-área-de-trabalho)
+- [Avisos importantes](#avisos-importantes)
+- [Perguntas frequentes](#-perguntas-frequentes)
+- [Estrutura do repositório](#-estrutura-do-repositório)
+- [Para quem quer modificar](#-para-quem-quer-modificar)
+- [Créditos e licença](#-créditos-e-licença)
+
+---
+
+## 💡 O que é
+
+Quando o instalador do Windows encontra um arquivo chamado `autounattend.xml` na raiz do pendrive, ele segue as respostas desse arquivo em vez de perguntar tudo para você. O **Windows Clean** é um desses arquivos, montado com cuidado:
+
+- 🧭 **Você só escolhe o disco, o nome do PC e a sua conta.** O resto é automático.
+- 🧹 **Sai limpo da instalação:** sem Copilot, Xbox, Teams, OneDrive, notícias, widgets, sugestões e propaganda.
+- ⚙️ **Sai configurado:** tema escuro, teclado ABNT2, horário de Brasília, plano de energia máximo, Edge otimizado.
+- 📦 **Termina sozinho:** ao ligar a internet, um painel instala Visual C++, DirectX e o Office básico.
+- 🔁 **É genérico:** não depende de marca de processador, placa de vídeo ou placa-mãe.
+- 🧪 **É testado:** cada versão passou por instalação completa em máquina virtual, com um verificador automático de quase 90 itens.
+
+## 🌟 Destaques
+
+| | |
+|---|---|
+| 🎮 **Jogos** | Modo de Jogo, agendamento de GPU por hardware, VRR em janela, mouse sem aceleração, Integridade da Memória desligada, USB e PCIe sem economia de energia, sem Game DVR. |
+| 👨‍💻 **Programação** | Modo de desenvolvedor, caminhos longos, `sudo`, PowerShell liberado, `ssh-agent` ligado para o Git, NTFS mais rápido para `node_modules`, WSL + Ubuntu em dois cliques. |
+| 🔒 **Privacidade** | Telemetria no mínimo, sem ID de anúncio, sem histórico de atividades, sem Bing no Iniciar, sem coleta de escrita e voz, DNS do Google criptografado (Windows 11). |
+| 🌐 **Edge pronto para uso** | Sem IA, Google como buscador, leve, sem propaganda, com **uBlock Origin** e **Fluent New Tab** já instalados. |
+| 🧹 **Manutenção** | Limpeza diária de arquivos temporários às 14:00, sem mexer no que acelera o PC. |
+| 🛡️ **Segurança mantida** | Windows Update e Defender continuam ligados; drivers vulneráveis bloqueados. Nada de "desligar a segurança para ganhar FPS". |
+
+👉 **A lista completa, item por item, está em [FUNCIONALIDADES.md](FUNCIONALIDADES.md).**
+
+## 🪟 Escolha a sua versão
+
+| | Windows 11 Pro | Windows 10 Pro 22H2 |
+|---|---|---|
+| 📀 XML pronto | [windows-11/1-pendrive/autounattend-oficial.xml](windows-11/1-pendrive/autounattend-oficial.xml) | [windows-10/1-pendrive/autounattend-oficial.xml](windows-10/1-pendrive/autounattend-oficial.xml) |
+| 📘 Guia | [Guia de formatação](windows-11/2-docs/Guia-Formatacao.md) | [Guia de formatação](windows-10/2-docs/Guia-Formatacao.md) |
+| 🧾 Especificação | [Especificação funcional](windows-11/2-docs/Especificacao-Funcional.md) | [Especificação funcional](windows-10/2-docs/Especificacao-Funcional.md) |
+| 💻 Requisitos | TPM 2.0 e Secure Boot (requisitos normais do 11) | Qualquer PC que rode o 10 |
+| ✅ Situação | Revisão 9, aprovada em VM | Revisão 3, aprovada em VM |
+| ⚠️ Atenção | — | O Windows 10 **não recebe mais atualizações de segurança** |
+
+**Na dúvida, use o Windows 11.**
+
+## 🚀 Como usar (passo a passo)
+
+> ⏱️ Tempo total: uns 30 a 60 minutos, quase tudo sem você precisar estar na frente do PC.
+
+1. **Baixe a ISO oficial** do Windows **em inglês (Estados Unidos)** no site da Microsoft e grave num pendrive (Media Creation Tool ou Rufus).
+   > O Windows fica em inglês, mas com formato, teclado e horário do Brasil. O português é um atalho opcional depois.
+2. **Baixe o XML** da sua versão (tabela acima: clique no arquivo → botão **Download raw file**).
+3. **Copie para a raiz do pendrive** e **renomeie para `autounattend.xml`**. O instalador só reconhece esse nome.
+4. **Faça backup** do que importa. Exporte os favoritos do navegador (o login de conta no Edge fica bloqueado).
+5. **Desconecte o cabo de rede** (e não conecte Wi-Fi) até aparecer a área de trabalho.
+6. **Dê boot pelo pendrive.** O instalador vai:
+   - parar na tela de discos → escolha o disco (apague as partições antigas se quiser instalação limpa);
+   - pedir o **nome do computador** (ex.: `PC-GAMER`; não é o seu nome);
+   - pedir o **nome da sua conta** e a senha (pode deixar em branco).
+7. **Na área de trabalho, conecte a internet.** O painel **"Configurando seu PC"** abre e instala Visual C++, DirectX e Office. No fim, aperte **R** para reiniciar.
+8. **Instale os drivers à mão:** vídeo (site da NVIDIA, AMD ou Intel) e chipset (site da placa-mãe).
+
+Detalhes de cada tela e o que conferir depois: [Guia do Windows 11](windows-11/2-docs/Guia-Formatacao.md) · [Guia do Windows 10](windows-10/2-docs/Guia-Formatacao.md).
+
+## 🎬 O que acontece durante a instalação
+
+```mermaid
+flowchart LR
+    A[Boot pelo pendrive] --> B[Você escolhe o disco]
+    B --> C[Nome do PC]
+    C --> D[Windows instala<br/>e remove os apps]
+    D --> E[Você cria a conta]
+    E --> F[Primeiro logon:<br/>tema, teclado, Edge,<br/>papel de parede]
+    F --> G[Liga a internet]
+    G --> H[Painel instala<br/>Visual C++, DirectX, Office]
+    H --> I[Reinicia: pronto ✅]
+```
+
+## 🖱️ Atalhos que aparecem na área de trabalho
+
+| Atalho | O que faz | Some sozinho? |
+|---|---|---|
+| 📊 **Progresso da instalação** | Reabre o painel "Configurando seu PC". | ✅ Quando o painel termina |
+| 🇧🇷 **Instalar Português (Brasil)** | Instala o idioma português sem trocar nada; depois você escolhe se troca. | ✅ Depois de instalar |
+| 🐧 **Instalar WSL + Ubuntu** | 1º clique liga os recursos e reinicia; 2º clique instala o Linux. | ✅ Depois de instalar |
+| 🔑 **Ativar o Windows + Office** | Roda um script de ativação de terceiros, só se você confirmar. Leia os avisos abaixo. | ❌ Fica |
+
+<a id="avisos-importantes"></a>
+## ⚠️ Avisos importantes
+
+- **Apaga o disco que você escolher.** Faça backup antes. O XML para na tela de discos justamente para você conferir.
+- **Atalho "Ativar o Windows + Office":** ele baixa e executa o script do projeto de terceiros [Microsoft Activation Scripts](https://github.com/massgravel/Microsoft-Activation-Scripts) (`get.activated.win`). **Não é da Microsoft**, ativar sem licença válida pode violar os termos de uso do Windows e do Office, e a responsabilidade é de quem usa. Nada roda sem você clicar e confirmar com **S**. Se você tem licença própria, ignore ou apague o atalho.
+- **Papel de parede:** a imagem padrão (Kame House, de Dragon Ball) é de terceiros e os direitos são dos seus autores. Troque por outra em [`4-gerador/assets/PapelDeParede.jpg`](windows-11/4-gerador/assets/PapelDeParede.jpg) se for redistribuir.
+- **Integridade da Memória (VBS/HVCI) fica desligada** para ganhar desempenho em jogos. É uma troca consciente: menos uma camada de proteção contra ataques ao kernel.
+- **uBlock Origin:** usa o formato antigo de extensão (Manifest V2), que o Edge doméstico parou de suportar em novembro de 2026. Se o Edge desligá-lo, use o **uBlock Origin Lite**.
+- **Windows 10:** sem atualizações de segurança desde o fim do suporte. Use o 11 sempre que o PC permitir.
+
+## ❓ Perguntas frequentes
+
+<details>
+<summary><b>Preciso de internet durante a instalação?</b></summary>
+
+Não. Na verdade, é melhor ficar **sem** internet até a área de trabalho aparecer. Depois, conecte: o painel faz o resto.
+</details>
+
+<details>
+<summary><b>Por que o Windows fica em inglês?</b></summary>
+
+A ISO em inglês é a mais estável e a que recebe correções primeiro. Formato de data, moeda, teclado e fuso já ficam brasileiros. Se quiser o Windows em português, use o atalho **Instalar Português (Brasil)**.
+</details>
+
+<details>
+<summary><b>Funciona em notebook?</b></summary>
+
+Funciona, mas o XML é pensado para desktop: o plano de energia máximo e o "nunca suspender" gastam mais bateria. Ajuste o plano de energia depois, se for o caso.
+</details>
+
+<details>
+<summary><b>Por que o Edge diz "gerenciado pela sua organização"?</b></summary>
+
+É assim que o Edge avisa que existem políticas configuradas, no caso as otimizações deste projeto. Ninguém está controlando o seu navegador. A lista completa aparece em `edge://policy`.
+</details>
+
+<details>
+<summary><b>Por que não consigo entrar com a minha conta Microsoft no Edge?</b></summary>
+
+Contas Microsoft pessoais fazem o Edge ignorar boa parte das otimizações. Para garantir que elas sempre valham, o login fica bloqueado. Leve seus favoritos por **Exportar/Importar favoritos**.
+</details>
+
+<details>
+<summary><b>Como confiro se tudo foi aplicado?</b></summary>
+
+Rode o verificador da sua versão como Administrador:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\Verificar.ps1
+```
+
+Ele mostra OK ou FALHOU para cada item (88 no Windows 11, 87 no Windows 10).
+</details>
+
+<details>
+<summary><b>Posso usar num PC de empresa ou com domínio?</b></summary>
+
+Não é o objetivo. O projeto é para PC pessoal, com conta local.
+</details>
+
+## 🗂️ Estrutura do repositório
+
+```
+windows-clean/
+├── README.md              ← você está aqui
+├── FUNCIONALIDADES.md     ← tudo o que o XML faz, item por item
+├── LICENSE
+├── windows-11/            ← versão Windows 11 Pro
+│   ├── 1-pendrive/        ← ⭐ o XML pronto para usar
+│   ├── 2-docs/            ← guia, especificação, roteiro de teste
+│   ├── 3-fontes/          ← scripts que vão dentro do XML
+│   ├── 4-gerador/         ← build.ps1 que monta o XML
+│   └── 5-testes/          ← verificador e criação de VM de teste
+└── windows-10/            ← versão Windows 10 Pro 22H2 (mesma organização)
+```
+
+## 🛠️ Para quem quer modificar
+
+O XML **não é editado à mão**. Ele é montado pelo `build.ps1`:
+
+1. A base vem do gerador público [schneegans.de/windows/unattend-generator](https://schneegans.de/windows/unattend-generator/); as opções ficam no `build.ps1`.
+2. Os ajustes próprios ficam em `3-fontes/` (`Sistema-Extra.cmd`, `PosInternet.ps1` etc.) e são embutidos no XML pelo build.
+3. Rode o build numa pasta temporária, compare com o XML atual e só então substitua:
+   ```powershell
+   cd windows-11\4-gerador
+   .\build.ps1 -Out $env:TEMP\novo.xml
+   ```
+4. Teste numa VM do Hyper-V com `5-testes/CriarVM-Teste.ps1`, seguindo o roteiro em `2-docs/Roteiro-Teste-Final.md`.
+
+O `CLAUDE.md` de cada versão explica o fluxo completo, as armadilhas conhecidas (limite de tamanho do gerador, codificação dos arquivos) e as decisões já tomadas.
+
+> **Windows 11:** o XML oficial tem o atalho de ativação acrescentado depois do build. Siga o passo 4 do [CLAUDE.md](windows-11/CLAUDE.md) para levar mudanças a ele. **Windows 10:** a saída do build já é o XML oficial.
+
+## 🙏 Créditos e licença
+
+- Base do XML: [Unattend Generator](https://schneegans.de/windows/unattend-generator/), de Christoph Schneegans.
+- Extensões instaladas no Edge: [uBlock Origin](https://github.com/gorhill/uBlock) e [Fluent New Tab](https://microsoftedge.microsoft.com/addons/detail/fluent-new-tab/hcohjkajcimobdddlnfnfhdfnbapondc), de seus respectivos autores.
+- Código e documentação deste repositório: [licença MIT](LICENSE). Marcas e softwares de terceiros pertencem aos seus donos.
