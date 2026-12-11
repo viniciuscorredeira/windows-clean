@@ -276,7 +276,7 @@ Para a VM, o PC precisa de folga de RAM e disco: a VM usa 8 GB de RAM, 4 núcleo
    **Conferência automática:** no PowerShell do **seu PC** (Administrador), troque o DVD do XML pelo ISO do verificador:
 
    ```powershell
-   Get-VMDvdDrive -VMName Teste-XML | Where-Object Path -like '*autounattend.iso' | Set-VMDvdDrive -Path C:\TesteXML\verificar3.iso
+   Get-VMDvdDrive -VMName Teste-XML | Where-Object Path -like '*autounattend.iso' | Set-VMDvdDrive -Path C:\TesteXML\verificar9.iso
    ```
 
    Dentro da VM, abra o PowerShell como Administrador e rode:

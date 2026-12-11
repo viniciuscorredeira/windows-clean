@@ -39,7 +39,8 @@ Lista completa do que o `autounattend.xml` faz, nas duas versões. Cada item tem
 | F-001 | Instalação sem intervenção | Responde sozinho às telas de idioma, edição, licença e tipo de instalação. | ✅ | ✅ |
 | F-002 | Escolha manual do disco | Para na tela de partições: você escolhe o disco, nada é apagado sem você ver. | ✅ | ✅ |
 | F-003 | Edição Pro | Usa a chave pública de instalação do Pro; a ativação vem da licença digital do PC. | ✅ | ✅ |
-| F-004 | Nome do computador | Pede o nome do PC numa janela em português que explica que **não** é o nome da pessoa (F-191). | ✅ | ✅ |
+| F-004 | Nome do computador | Pede o nome do PC durante a instalação. | ✅ | ✅ |
+| F-191 | Janela do nome em português | Explica que é o nome **deste computador**, não o da pessoa, e mostra as regras (até 15 caracteres, letras, números e hífen). | ✅ | ✅ |
 | F-005 | "Não tenho internet" | Permite terminar a configuração sem rede (BypassNRO). | ✅ | ✅ |
 | F-006 | Sem tela de Wi-Fi | Pula a etapa de rede sem fio. | ✅ | ✅ |
 | F-007 | Privacidade na configuração | Todas as opções da tela de privacidade vêm desligadas. | ✅ | ✅ |
@@ -85,7 +86,7 @@ Lista completa do que o `autounattend.xml` faz, nas duas versões. Cada item tem
 | F-043 | Atalhos ao lado do Ligar | Explorador e Configurações no Menu Iniciar. | ✅ | ➖ |
 | F-044 | Papel de parede | Imagem embutida no próprio XML, aplicada a cada conta, sem internet. | ✅ | ✅ |
 
-## 5. 👨‍💻 Produtividade e programação
+## 5. 💻 Produtividade e programação
 
 | ID | Funcionalidade | O que faz | 11 | 10 |
 |---|---|---|:-:|:-:|
@@ -116,7 +117,7 @@ Lista completa do que o `autounattend.xml` faz, nas duas versões. Cada item tem
 |---|---|---|:-:|:-:|
 | F-070 | HAGS | Agendamento de GPU por hardware ligado. | ✅ | ✅ |
 | F-071 | Modo de Jogo | Ligado. | ✅ | ✅ |
-| F-072 | Jogos em janela otimizados | Modelo de apresentação moderno no DirectX 10/11. | ✅ | ✅ |
+| F-072 | Jogos em janela otimizados | Modelo de apresentação moderno no DirectX 10/11. No 10 o ajuste é gravado, mas o recurso só existe no Windows 11 e não tem efeito. | ✅ | 🔁 |
 | F-073 | VRR em janela | Taxa variável também em janela. | ✅ | ✅ |
 | F-074 | Sem gravação de jogos | Game DVR desligado. | ✅ | ✅ |
 | F-075 | Botão Xbox não abre a Game Bar | — | ✅ | ✅ |
@@ -180,6 +181,7 @@ Lista completa do que o `autounattend.xml` faz, nas duas versões. Cada item tem
 | F-170 | Menos telemetria | Sem CEIP, feedback, nome do PC na telemetria; .NET e PowerShell sem telemetria. | ✅ | ✅ |
 | F-171 | Sem coleta de escrita e voz | Efeito colateral: o ditado Win+H para de funcionar. | ✅ | ✅ |
 | F-172 | IA travada | Recall, Click to Do, IA do Paint e do Bloco de Notas bloqueados. | ✅ | ➖ |
+| F-173 | Sem sugestões e telas de oferta | Sem a tela "Vamos terminar de configurar seu PC", sem sugestões de terceiros e experiências personalizadas; Office sem telemetria opcional. (A parte do Edge está na seção 16.) | ✅ | ✅ |
 
 ## 10. 🔄 Windows Update e manutenção
 
@@ -190,6 +192,7 @@ Lista completa do que o `autounattend.xml` faz, nas duas versões. Cada item tem
 | F-132 | Sem BitLocker automático | O disco não é criptografado sozinho. | ✅ | ✅ |
 | F-133 | Restauração do Sistema desligada | Não reserva espaço em disco. | ✅ | ✅ |
 | F-177 | Atualizações e diagnóstico | Update também atualiza .NET e Visual C++; tela azul com detalhes e minidump. | ✅ | ✅ |
+| F-184 | Sem políticas inúteis | Ficam de fora políticas que só funcionam nas edições Enterprise/Education e não fariam nada no Pro. | ✅ | ✅ |
 
 ## 11. 🧺 Aplicativos removidos
 
@@ -250,7 +253,8 @@ O objetivo é que ninguém precise instalar outro navegador.
 | ID | Funcionalidade | O que faz | 11 | 10 |
 |---|---|---|:-:|:-:|
 | F-200 | Edge sem IA | Sem Copilot, barra lateral, escrita com IA, temas e histórico com IA; o modelo de IA local não é baixado. | ✅ | ✅ |
-| F-201 | Google como buscador | Barra de endereço pesquisa no Google, com sugestões enquanto digita (F-193). | ✅ | ✅ |
+| F-201 | Google como buscador | Barra de endereço pesquisa no Google. | ✅ | ✅ |
+| F-193 | Sugestões de pesquisa | O Edge sugere pesquisas enquanto você digita (vem ligado, mas dá para desligar nas configurações). | ✅ | ✅ |
 | F-202 | Edge leve e limpo | Não abre com o Windows nem fica escondido; abas dormem após 5 min; sem compras, jogos, Rewards, propagandas e notícias. | ✅ | ✅ |
 | F-203 | Sem login de conta | As configurações valem sempre; favoritos vão por exportar/importar. | ✅ | ✅ |
 | F-204 | Privacidade | Diagnóstico desligado, "Não rastrear", prevenção de rastreamento Equilibrada. | ✅ | ✅ |
@@ -268,14 +272,17 @@ O objetivo é que ninguém precise instalar outro navegador.
 
 ## 18. 🚫 O que ficou de fora de propósito
 
-Ajustes populares em "packs de otimização" que **não** entram, porque não têm ganho comprovado ou trazem risco:
+Ajustes que **não** entram de propósito: os populares em "packs de otimização" sem ganho comprovado ou com risco, e opções que foram avaliadas e não escolhidas:
 
 | Item | Por quê |
 |---|---|
 | HPET, C-states, MMCSS, `SystemResponsiveness=0` | Sem ganho medível nos Windows atuais; alguns pioram a latência. |
 | Nagle, `TcpAckFrequency`, autotuning do TCP, "reservar 20% de banda" | Placebo: jogos usam UDP. |
 | Desligar mitigações de Spectre, MPO, filas de mouse/teclado | Risco de segurança ou instabilidade. |
-| Atrasar atualizações | Deixaria correções de segurança paradas. |
+| Windows Update "avisar antes de baixar" | Deixaria correções de segurança paradas. |
+| Windows Update com banda limitada | Avaliado e não escolhido. |
+| Desligar o Mecanismo de Compatibilidade e o SwitchBack | Quebra jogos antigos. |
 | Desinstalar o Edge | Causa falhas no Windows Update. |
 | Bloquear apps em segundo plano | Quebra notificações e sincronização. |
-| Drivers no XML | Driver de vídeo e chipset são passos manuais, do site do fabricante. |
+| Bloquear apps de dispositivo (PreventDeviceApps) | Impediria os programas auxiliares de drivers (áudio, chipset). |
+| Drivers pelo XML e programas via winget | Avaliados e não escolhidos: driver de vídeo e chipset são passos manuais, do site do fabricante. |

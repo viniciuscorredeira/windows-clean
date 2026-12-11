@@ -26,11 +26,11 @@ sem bloat, sem IA, sem propaganda, com menos coisa em segundo plano e ajustes pe
 - [Escolha a sua versão](#-escolha-a-sua-versão)
 - [Como usar (passo a passo)](#-como-usar-passo-a-passo)
 - [O que acontece durante a instalação](#-o-que-acontece-durante-a-instalação)
-- [Atalhos que aparecem na área de trabalho](#-atalhos-que-aparecem-na-área-de-trabalho)
+- [Atalhos que aparecem na área de trabalho](#atalhos)
 - [Avisos importantes](#avisos-importantes)
 - [Perguntas frequentes](#-perguntas-frequentes)
-- [Estrutura do repositório](#-estrutura-do-repositório)
-- [Para quem quer modificar](#-para-quem-quer-modificar)
+- [Estrutura do repositório](#estrutura)
+- [Para quem quer modificar](#modificar)
 - [Créditos e licença](#-créditos-e-licença)
 
 ---
@@ -41,7 +41,7 @@ Quando o instalador do Windows encontra um arquivo chamado `autounattend.xml` na
 
 - 🧭 **Você só escolhe o disco, o nome do PC e a sua conta.** O resto é automático.
 - 🧹 **Sai limpo da instalação:** sem Copilot, Xbox, Teams, OneDrive, notícias, widgets, sugestões e propaganda.
-- ⚙️ **Sai configurado:** tema escuro, teclado ABNT2, horário de Brasília, plano de energia máximo, Edge otimizado.
+- ⚙️ **Sai configurado:** tema escuro, teclados US + ABNT2, horário de Brasília, plano de energia máximo, Edge otimizado.
 - 📦 **Termina sozinho:** ao ligar a internet, um painel instala Visual C++, DirectX e o Office básico.
 - 🔁 **É genérico:** não depende de marca de processador, placa de vídeo ou placa-mãe.
 - 🧪 **É testado:** cada versão passou por instalação completa em máquina virtual, com um verificador automático de quase 90 itens.
@@ -51,11 +51,11 @@ Quando o instalador do Windows encontra um arquivo chamado `autounattend.xml` na
 | | |
 |---|---|
 | 🎮 **Jogos** | Modo de Jogo, agendamento de GPU por hardware, VRR em janela, mouse sem aceleração, Integridade da Memória desligada, USB e PCIe sem economia de energia, sem Game DVR. |
-| 👨‍💻 **Programação** | Modo de desenvolvedor, caminhos longos, `sudo`, PowerShell liberado, `ssh-agent` ligado para o Git, NTFS mais rápido para `node_modules`, WSL + Ubuntu em dois cliques. |
+| 👨‍💻 **Programação** | Modo de desenvolvedor, caminhos longos, `sudo` (Windows 11), PowerShell liberado, `ssh-agent` ligado para o Git, NTFS mais rápido para `node_modules`, WSL + Ubuntu em dois cliques. |
 | 🔒 **Privacidade** | Telemetria no mínimo, sem ID de anúncio, sem histórico de atividades, sem Bing no Iniciar, sem coleta de escrita e voz, DNS do Google criptografado (Windows 11). |
 | 🌐 **Edge pronto para uso** | Sem IA, Google como buscador, leve, sem propaganda, com **uBlock Origin** e **Fluent New Tab** já instalados. |
 | 🧹 **Manutenção** | Limpeza diária de arquivos temporários às 14:00, sem mexer no que acelera o PC. |
-| 🛡️ **Segurança mantida** | Windows Update e Defender continuam ligados; drivers vulneráveis bloqueados. Nada de "desligar a segurança para ganhar FPS". |
+| 🛡️ **Segurança mantida** | Windows Update e Defender continuam ligados; drivers vulneráveis bloqueados. A única proteção desligada é a Integridade da Memória, por desempenho (veja os [avisos](#avisos-importantes)). |
 
 👉 **A lista completa, item por item, está em [FUNCIONALIDADES.md](FUNCIONALIDADES.md).**
 
@@ -77,10 +77,10 @@ Quando o instalador do Windows encontra um arquivo chamado `autounattend.xml` na
 
 > ⏱️ Tempo total: uns 30 a 60 minutos, quase tudo sem você precisar estar na frente do PC.
 
-1. **Baixe a ISO oficial** do Windows **em inglês (Estados Unidos)** no site da Microsoft e grave num pendrive (Media Creation Tool ou Rufus).
+1. **Baixe a ISO oficial** do Windows **em inglês (Estados Unidos)** no site da Microsoft e grave num pendrive com a Media Creation Tool ou o Rufus. **No Rufus, desmarque todas as personalizações do Windows** (conta local, pular requisitos etc.): elas criam outro arquivo de respostas, que atrapalha o deste projeto.
    > O Windows fica em inglês, mas com formato, teclado e horário do Brasil. O português é um atalho opcional depois.
 2. **Baixe o pacote** da **mesma versão** da ISO (tabela acima ou página de [Releases](https://github.com/viniciuscorredeira/windows-clean/releases/latest)) e extraia o `.zip`.
-3. **Copie o `autounattend.xml` para a raiz do pendrive**, junto das pastas `boot`, `efi` e `sources`. Ele já vem com o nome certo: **não renomeie**.
+3. **Copie o `autounattend.xml` para a raiz do pendrive**, junto das pastas `boot`, `efi` e `sources`. O arquivo do `.zip` já vem com o nome certo: **não renomeie**. (Se pegar o XML direto do repositório, aí sim renomeie `autounattend-oficial.xml` para `autounattend.xml`: é o único nome que o instalador reconhece.)
 4. **Faça backup** do que importa. Exporte os favoritos do navegador (o login de conta no Edge fica bloqueado).
 5. **Desconecte o cabo de rede** (e não conecte Wi-Fi) até aparecer a área de trabalho.
 6. **Dê boot pelo pendrive.** O instalador vai:
@@ -97,20 +97,22 @@ Detalhes de cada tela e o que conferir depois: [Guia do Windows 11](windows-11/2
 ```mermaid
 flowchart LR
     A[Boot pelo pendrive] --> B[Você escolhe o disco]
-    B --> C[Nome do PC]
-    C --> D[Windows instala<br/>e remove os apps]
-    D --> E[Você cria a conta]
+    B --> C[Windows copia<br/>os arquivos e reinicia]
+    C --> D[Nome do PC]
+    D --> D2[Remove os apps<br/>e aplica os ajustes]
+    D2 --> E[Você cria a conta]
     E --> F[Primeiro logon:<br/>tema, teclado, Edge,<br/>papel de parede]
     F --> G[Liga a internet]
     G --> H[Painel instala<br/>Visual C++, DirectX, Office]
     H --> I[Reinicia: pronto ✅]
 ```
 
+<a id="atalhos"></a>
 ## 🖱️ Atalhos que aparecem na área de trabalho
 
 | Atalho | O que faz | Some sozinho? |
 |---|---|---|
-| 📊 **Progresso da instalação** | Reabre o painel "Configurando seu PC". | ✅ Quando o painel termina |
+| 📊 **Progresso da instalação** | Reabre o painel "Configurando seu PC". | ✅ Quando tudo é instalado (se algo falhar, fica para você tentar de novo) |
 | 🇧🇷 **Instalar Português (Brasil)** | Instala o idioma português sem trocar nada; depois você escolhe se troca. | ✅ Depois de instalar |
 | 🐧 **Instalar WSL + Ubuntu** | 1º clique liga os recursos e reinicia; 2º clique instala o Linux. | ✅ Depois de instalar |
 | 🔑 **Ativar o Windows + Office** | Roda um script de ativação de terceiros, só se você confirmar. Leia os avisos abaixo. | ❌ Fica |
@@ -120,7 +122,7 @@ flowchart LR
 
 - **Apaga o disco que você escolher.** Faça backup antes. O XML para na tela de discos justamente para você conferir.
 - **Atalho "Ativar o Windows + Office":** ele baixa e executa o script do projeto de terceiros [Microsoft Activation Scripts](https://github.com/massgravel/Microsoft-Activation-Scripts) (`get.activated.win`). **Não é da Microsoft**, ativar sem licença válida pode violar os termos de uso do Windows e do Office, e a responsabilidade é de quem usa. Nada roda sem você clicar e confirmar com **S**. Se você tem licença própria, ignore ou apague o atalho.
-- **Papel de parede:** a imagem padrão (Kame House, de Dragon Ball) é de terceiros e os direitos são dos seus autores. Troque por outra em [`4-gerador/assets/PapelDeParede.jpg`](windows-11/4-gerador/assets/PapelDeParede.jpg) se for redistribuir.
+- **Papel de parede:** a imagem padrão (Kame House, de Dragon Ball) é de terceiros e os direitos são dos seus autores. Para trocar, substitua o [`4-gerador/assets/PapelDeParede.jpg`](windows-11/4-gerador/assets/PapelDeParede.jpg) da versão e siga a seção "Trocar o papel de parede" do `CLAUDE.md` dela (no Windows 11, o XML oficial precisa de um passo a mais).
 - **Integridade da Memória (VBS/HVCI) fica desligada** para ganhar desempenho em jogos. É uma troca consciente: menos uma camada de proteção contra ataques ao kernel.
 - **uBlock Origin:** usa o formato antigo de extensão (Manifest V2), que o Edge doméstico parou de suportar em novembro de 2026. Se o Edge desligá-lo, use o **uBlock Origin Lite**.
 - **Windows 10:** sem atualizações de segurança desde o fim do suporte. Use o 11 sempre que o PC permitir.
@@ -136,7 +138,7 @@ Não. Na verdade, é melhor ficar **sem** internet até a área de trabalho apar
 <details>
 <summary><b>Por que o Windows fica em inglês?</b></summary>
 
-A ISO em inglês é a mais estável e a que recebe correções primeiro. Formato de data, moeda, teclado e fuso já ficam brasileiros. Se quiser o Windows em português, use o atalho **Instalar Português (Brasil)**.
+O XML foi montado e testado para a ISO em inglês (Estados Unidos); com ISO de outro idioma, partes da instalação podem falhar. Formato de data, moeda, teclado e fuso já ficam brasileiros. Se quiser o Windows em português, use o atalho **Instalar Português (Brasil)**.
 </details>
 
 <details>
@@ -175,6 +177,7 @@ Ele mostra OK ou FALHOU para cada item (88 no Windows 11, 87 no Windows 10).
 Não é o objetivo. O projeto é para PC pessoal, com conta local.
 </details>
 
+<a id="estrutura"></a>
 ## 🗂️ Estrutura do repositório
 
 ```
@@ -191,12 +194,13 @@ windows-clean/
 └── windows-10/            ← versão Windows 10 Pro 22H2 (mesma organização)
 ```
 
+<a id="modificar"></a>
 ## 🛠️ Para quem quer modificar
 
-O XML **não é editado à mão**. Ele é montado pelo `build.ps1`:
+O XML é montado pelo `build.ps1`, e não editado à mão (a exceção é o atalho de ativação do Windows 11, veja a nota no fim desta seção):
 
 1. A base vem do gerador público [schneegans.de/windows/unattend-generator](https://schneegans.de/windows/unattend-generator/); as opções ficam no `build.ps1`.
-2. Os ajustes próprios ficam em `3-fontes/` (`Sistema-Extra.cmd`, `PosInternet.ps1` etc.) e são embutidos no XML pelo build.
+2. Os ajustes próprios ficam em `3-fontes/` (`Sistema-Extra.cmd`, `PosInternet.ps1` etc.) e alguns direto no `build.ps1` (variáveis `$sistema` e `$defaultUser`); o build embute tudo no XML.
 3. Rode o build numa pasta temporária, compare com o XML atual e só então substitua:
    ```powershell
    cd windows-11\4-gerador

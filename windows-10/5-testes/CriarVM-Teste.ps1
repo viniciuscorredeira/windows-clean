@@ -4,7 +4,7 @@
 # Hyper-V e reiniciar.
 #
 # Uso:
-#   .\CriarVM-Teste.ps1 -IsoWindows 'C:\Users\SeuUsuario\Downloads\Win11_25H2_English_x64.iso'
+#   .\CriarVM-Teste.ps1 -IsoWindows 'C:\Users\SeuUsuario\Downloads\Win10_22H2_English_x64.iso'
 #
 # O que ele faz:
 #   1. Cria um ISO pequeno contendo so o XML, renomeado para autounattend.xml

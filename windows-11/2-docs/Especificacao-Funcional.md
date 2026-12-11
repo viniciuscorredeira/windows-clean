@@ -28,7 +28,7 @@
 8. [Evidências de validação](#8-evidências-de-validação)
 9. [Limitações e pendências](#9-limitações-e-pendências)
 10. [Histórico de revisões](#10-histórico-de-revisões)
-11. [Apêndice A: variante sem requisitos](#apêndice-a-variante-sem-requisitos)
+11. [Apêndice A: variante sem requisitos](#apêndice-a-variante-sem-requisitos-fora-de-uso)
 
 ---
 

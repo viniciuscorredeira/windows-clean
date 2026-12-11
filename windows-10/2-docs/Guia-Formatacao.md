@@ -1,6 +1,6 @@
 # Guia de formatação: Windows 10 Pro 22H2 (autounattend-oficial.xml)
 
-Windows 10 Pro 22H2, focado em programação e jogos. Revisão 1, aprovada em VM em 10/12/2026.
+Windows 10 Pro 22H2, focado em programação e jogos. Revisão 3, aprovada em VM em 10/12/2026.
 
 É a versão para Windows 10 da pasta `windows-11` (Windows Clean). As configurações são as mesmas do XML do Windows 11 (revisão 7); este guia explica **o que muda** e o passo a passo. Para o detalhe de cada otimização (latência, debloat, políticas), o guia do Windows 11 continua valendo, com as exceções da seção 2.
 
