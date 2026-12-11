@@ -16,7 +16,7 @@ Versão para Windows 10 da pasta `windows-11` (Windows Clean). Mesmas configura�
 ## 📌 Pendências
 
 - ✅ Verificador (`5-testes\Verificar.ps1`) adaptado para o Windows 10: 87 verificações.
-- ✅ Testado numa VM com a ISO oficial do Windows 10 em inglês (bancada em `C:\TesteXML10`).
+- ✅ Testado numa VM com a ISO oficial do Windows 10 em inglês (bancada em `bancada\windows-10`).
 - ✅ Atalho "Instalar Português (Brasil)" testado no Windows 10.
 - ✅ Documentação em `2-docs\`: [guia de formatação](2-docs/Guia-Formatacao.md), [roteiro de teste](2-docs/Roteiro-Teste-Final.md) e [especificação](2-docs/Especificacao-Funcional.md).
 - 💤 Proteção do LSA fora até você decidir (no Windows 10 ela grava uma trava no firmware, difícil de desfazer).

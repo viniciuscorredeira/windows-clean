@@ -54,7 +54,7 @@ As configurações do gerador são idênticas na base e no oficial; a lista comp
 - O comentário no topo de cada XML contém a URL completa do gerador; ao procurar ou trocar texto, ele aparece como segunda ocorrência (escapada).
 - O build sobrescreve `4-gerador\q3.txt` mesmo quando o download falha.
 - Windows PowerShell 5.1: `$PSScriptRoot` não está disponível dentro do bloco `param`; calcule caminhos depois dele.
-- `C:\TesteXML` (fora do projeto) é a bancada usada pela VM; o roteiro aponta para ela (hoje com o oficial como `autounattend.xml` e a `verificar9.iso`). A cópia antiga dela está em `9-legado\`.
+- `bancada\windows-11` (na raiz do windows-clean, fora do GitHub) é a bancada usada pela VM; o roteiro aponta para ela (hoje com o oficial como `autounattend.xml` e a `verificar9.iso`). A cópia antiga dela está em `9-legado\`.
 
 ## Validação
 

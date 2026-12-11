@@ -185,6 +185,7 @@ windows-clean/
 ├── README.md              ← você está aqui
 ├── FUNCIONALIDADES.md     ← tudo o que o XML faz, item por item
 ├── LICENSE
+├── bancada/               ← cópias locais para testar em VM (fora do GitHub)
 ├── windows-11/            ← versão Windows 11 Pro
 │   ├── 1-pendrive/        ← ⭐ o XML pronto para usar
 │   ├── 2-docs/            ← guia, especificação, roteiro de teste

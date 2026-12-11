@@ -6,7 +6,7 @@ Testa o `1-pendrive\autounattend-oficial.xml` numa VM Hyper-V antes de formatar 
 
 - Hyper-V ligado no PC (PowerShell como Administrador: `Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V-All -All` e reiniciar).
 - ISO do Windows 10 em inglês (en-US), pela Media Creation Tool ou pela página "Download Windows 10" da Microsoft. Em 10/12/2026 foi usada `Downloads\Windows.iso`.
-- Bancada `C:\TesteXML10` (fora do projeto) com:
+- Bancada `bancada\windows-10` (na raiz do windows-clean, fora do GitHub) com:
   - `autounattend.xml` = cópia do `1-pendrive\autounattend-oficial.xml`;
   - `CriarVM-Teste.ps1` e `Verificar.ps1` (de `5-testes`);
   - `verificar10-r3.iso`: ISO com rótulo **VERIFICAR** contendo só o `Verificar.ps1` (87 verificações).
@@ -26,7 +26,7 @@ Stop-VM -Name Teste-W10 -TurnOff -Force -ErrorAction SilentlyContinue; Remove-VM
 Crie a VM:
 
 ```powershell
-cd C:\TesteXML10; .\CriarVM-Teste.ps1 -IsoWindows "$env:USERPROFILE\Downloads\Windows.iso" -Nome Teste-W10
+cd "$env:USERPROFILE\Documents\Projetos\windows-clean\bancada\windows-10"; .\CriarVM-Teste.ps1 -IsoWindows "$env:USERPROFILE\Downloads\Windows.iso" -Nome Teste-W10
 ```
 
 O nome `Teste-W10` evita conflito com a VM do Windows 11 (`Teste-XML`). Se o Hyper-V der "object was not found" ou "The file exists", sobrou registro ou disco de uma VM apagada: reinicie o PC e apague a pasta dela em `C:\Users\Public\Documents\Hyper-V`.
@@ -42,7 +42,7 @@ O nome `Teste-W10` evita conflito com a VM do Windows 11 (`Teste-XML`). Se o Hyp
 No seu PC, troque o DVD do XML pela ISO do verificador:
 
 ```powershell
-Get-VMDvdDrive -VMName Teste-W10 | Where-Object { $_.Path -like '*autounattend.iso' } | Set-VMDvdDrive -Path C:\TesteXML10\verificar10-r3.iso
+Get-VMDvdDrive -VMName Teste-W10 | Where-Object { $_.Path -like '*autounattend.iso' } | Set-VMDvdDrive -Path "$env:USERPROFILE\Documents\Projetos\windows-clean\bancada\windows-10\verificar10-r3.iso"
 ```
 
 Dentro da VM, PowerShell **como Administrador** (a letra pode ser D: ou E:):

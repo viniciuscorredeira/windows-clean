@@ -8,3 +8,6 @@
 # Lixo do Windows
 Thumbs.db
 desktop.ini
+
+# Bancadas de teste em VM (copias do XML, verificador e ISOs)
+bancada/

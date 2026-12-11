@@ -235,7 +235,7 @@ Para a VM, o PC precisa de folga de RAM e disco: a VM usa 8 GB de RAM, 4 núcleo
 **Preparação (uma vez)**
 
 1. Baixe a ISO do Windows 11 em microsoft.com/software-download/windows11. Escolha "Download Windows 11 Disk Image (ISO) for x64 devices", idioma **English (United States)**.
-2. Salve numa pasta, por exemplo `C:\TesteXML`, estes arquivos:
+2. Salve numa pasta (por exemplo `bancada\windows-11`, na raiz do repositório; ela fica fora do GitHub) estes arquivos:
    - `autounattend-oficial.xml`
    - `CriarVM-Teste.ps1`
 3. Abra o **PowerShell como Administrador** e ative o Hyper-V:
@@ -251,7 +251,7 @@ Para a VM, o PC precisa de folga de RAM e disco: a VM usa 8 GB de RAM, 4 núcleo
 5. No PowerShell como Administrador, ajuste o caminho da ISO e rode:
 
    ```powershell
-   powershell.exe -ExecutionPolicy Bypass -File C:\TesteXML\CriarVM-Teste.ps1 -IsoWindows "C:\Users\SEU_USUARIO\Downloads\Win11_25H2_English_x64.iso"
+   powershell.exe -ExecutionPolicy Bypass -File "$env:USERPROFILE\Documents\Projetos\windows-clean\bancada\windows-11\CriarVM-Teste.ps1" -IsoWindows "$env:USERPROFILE\Downloads\Win11_25H2_English_x64.iso"
    ```
 
    O script:
@@ -276,7 +276,7 @@ Para a VM, o PC precisa de folga de RAM e disco: a VM usa 8 GB de RAM, 4 núcleo
    **Conferência automática:** no PowerShell do **seu PC** (Administrador), troque o DVD do XML pelo ISO do verificador:
 
    ```powershell
-   Get-VMDvdDrive -VMName Teste-XML | Where-Object Path -like '*autounattend.iso' | Set-VMDvdDrive -Path C:\TesteXML\verificar9.iso
+   Get-VMDvdDrive -VMName Teste-XML | Where-Object Path -like '*autounattend.iso' | Set-VMDvdDrive -Path "$env:USERPROFILE\Documents\Projetos\windows-clean\bancada\windows-11\verificar9.iso"
    ```
 
    Dentro da VM, abra o PowerShell como Administrador e rode:
@@ -343,7 +343,7 @@ Para um PC que o instalador do Windows 11 recusa (sem TPM 2.0, sem Secure Boot, 
 **Teste em VM sem TPM e sem Secure Boot** (simula o PC antigo). Faça a limpeza da seção 6 e crie a VM com `-SemRequisitos`:
 
 ```powershell
-powershell.exe -ExecutionPolicy Bypass -File C:\TesteXML\CriarVM-Teste.ps1 -IsoWindows "$env:USERPROFILE\Downloads\Windows11_Client_x64_en-us_26300_9457.iso" -Xml C:\TesteXML\autounattend-sem-requisitos.xml -SemRequisitos
+powershell.exe -ExecutionPolicy Bypass -File "$env:USERPROFILE\Documents\Projetos\windows-clean\bancada\windows-11\CriarVM-Teste.ps1" -IsoWindows "$env:USERPROFILE\Downloads\Windows11_Client_x64_en-us_26300_9457.iso" -Xml "$env:USERPROFILE\Documents\Projetos\windows-clean\bancada\windows-11\autounattend-sem-requisitos.xml" -SemRequisitos
 ```
 
 Siga o `Roteiro-Teste-Final.md` a partir da Fase 1. O resultado esperado é o mesmo do XML principal: o instalador não deve mostrar "This PC can't run Windows 11".
