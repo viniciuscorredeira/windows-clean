@@ -13,7 +13,7 @@ sem bloat, sem IA, sem propaganda, com menos coisa em segundo plano e ajustes pe
 ![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)
 ![Idioma](https://img.shields.io/badge/docs-pt--BR-009c3b)
 
-### [✨ Ver todas as funcionalidades →](FUNCIONALIDADES.md)
+### [⬇️ Baixar para o pendrive](https://github.com/viniciuscorredeira/windows-clean/releases/latest) · [✨ Ver todas as funcionalidades](FUNCIONALIDADES.md)
 
 </div>
 
@@ -63,7 +63,8 @@ Quando o instalador do Windows encontra um arquivo chamado `autounattend.xml` na
 
 | | Windows 11 Pro | Windows 10 Pro 22H2 |
 |---|---|---|
-| 📀 XML pronto | [windows-11/1-pendrive/autounattend-oficial.xml](windows-11/1-pendrive/autounattend-oficial.xml) | [windows-10/1-pendrive/autounattend-oficial.xml](windows-10/1-pendrive/autounattend-oficial.xml) |
+| ⬇️ Pacote para o pendrive | [**Windows-Clean-Windows-11-Pro-pendrive.zip**](https://github.com/viniciuscorredeira/windows-clean/releases/latest/download/Windows-Clean-Windows-11-Pro-pendrive.zip) | [**Windows-Clean-Windows-10-Pro-22H2-pendrive.zip**](https://github.com/viniciuscorredeira/windows-clean/releases/latest/download/Windows-Clean-Windows-10-Pro-22H2-pendrive.zip) |
+| 📀 XML no repositório | [windows-11/1-pendrive](windows-11/1-pendrive/autounattend-oficial.xml) | [windows-10/1-pendrive](windows-10/1-pendrive/autounattend-oficial.xml) |
 | 📘 Guia | [Guia de formatação](windows-11/2-docs/Guia-Formatacao.md) | [Guia de formatação](windows-10/2-docs/Guia-Formatacao.md) |
 | 🧾 Especificação | [Especificação funcional](windows-11/2-docs/Especificacao-Funcional.md) | [Especificação funcional](windows-10/2-docs/Especificacao-Funcional.md) |
 | 💻 Requisitos | TPM 2.0 e Secure Boot (requisitos normais do 11) | Qualquer PC que rode o 10 |
@@ -78,8 +79,8 @@ Quando o instalador do Windows encontra um arquivo chamado `autounattend.xml` na
 
 1. **Baixe a ISO oficial** do Windows **em inglês (Estados Unidos)** no site da Microsoft e grave num pendrive (Media Creation Tool ou Rufus).
    > O Windows fica em inglês, mas com formato, teclado e horário do Brasil. O português é um atalho opcional depois.
-2. **Baixe o XML** da sua versão (tabela acima: clique no arquivo → botão **Download raw file**).
-3. **Copie para a raiz do pendrive** e **renomeie para `autounattend.xml`**. O instalador só reconhece esse nome.
+2. **Baixe o pacote** da **mesma versão** da ISO (tabela acima ou página de [Releases](https://github.com/viniciuscorredeira/windows-clean/releases/latest)) e extraia o `.zip`.
+3. **Copie o `autounattend.xml` para a raiz do pendrive**, junto das pastas `boot`, `efi` e `sources`. Ele já vem com o nome certo: **não renomeie**.
 4. **Faça backup** do que importa. Exporte os favoritos do navegador (o login de conta no Edge fica bloqueado).
 5. **Desconecte o cabo de rede** (e não conecte Wi-Fi) até aparecer a área de trabalho.
 6. **Dê boot pelo pendrive.** O instalador vai:
