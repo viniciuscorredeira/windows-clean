@@ -6,8 +6,8 @@ Repositório **Windows Clean** (público: https://github.com/viniciuscorredeira/
 
 | Preciso de... | Vá em |
 |---|---|
-| Regras, fluxos e armadilhas do Windows 11 (revisão 9) | `windows-11/CLAUDE.md` (leia antes de mexer) |
-| Regras, fluxos e armadilhas do Windows 10 Pro 22H2 (revisão 3) | `windows-10/CLAUDE.md` (leia antes de mexer) |
+| Regras, fluxos e armadilhas do Windows 11 (revisão 10) | `windows-11/CLAUDE.md` (leia antes de mexer) |
+| Regras, fluxos e armadilhas do Windows 10 Pro 22H2 (revisão 4) | `windows-10/CLAUDE.md` (leia antes de mexer) |
 | O XML que vai para o pendrive | `windows-1x/1-pendrive/autounattend-oficial.xml` |
 | Fonte da verdade de cada funcionalidade (F-xxx, hashes, histórico, pendências) | `windows-1x/2-docs/Especificacao-Funcional.md` |
 | Scripts embutidos no XML | `windows-1x/3-fontes/` |

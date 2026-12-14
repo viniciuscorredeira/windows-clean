@@ -43,7 +43,7 @@ Instalação automática do **Windows 11 Pro** para um PC de **programação + j
 
 ## 📌 Pendências
 
-✅ Projeto **finalizado** em 10/12/2026 (revisão 9, Edge otimizado, aprovada em VM).
+✅ Projeto **finalizado** em 10/12/2026 (revisão 9, Edge otimizado, aprovada em VM). ⏳ Revisão 10 (14/12/2026): uBlock Origin Lite no lugar do uBlock Origin, que deixou de instalar; teste em VM pendente.
 
 - 💤 **L-05:** variante sem requisitos fora de uso (teste suspenso).
-- 🧰 A bancada de teste `..\bancada\windows-11` está em dia com o oficial e a `verificar9.iso` (ver [Roteiro](2-docs/Roteiro-Teste-Final.md)).
+- 🧰 A bancada de teste `..\bancada\windows-11` está em dia com o oficial e a `verificar10.iso` (ver [Roteiro](2-docs/Roteiro-Teste-Final.md)).

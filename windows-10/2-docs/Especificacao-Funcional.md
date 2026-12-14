@@ -6,12 +6,12 @@
 |---|---|
 | Artefato | `1-pendrive\autounattend-oficial.xml` |
 | Sistema | Windows 10 Pro 22H2 (build 19045), x64, instalação em inglês (en-US) com formato e teclado brasileiros |
-| Tamanho | 543.804 bytes |
-| SHA-256 | `9ECDC7419DF8B9CAEB0AC5008A71E8F86AD1F6101166054583DB7E36D333C742` |
+| Tamanho | 543.835 bytes |
+| SHA-256 | `978A5E8ED9C0FB8BF910ECA597FFF15D923BC6B47B3F1ED749642AB86C29CAD0` |
 | Base do build | `4-gerador\base\base-gerada.xml`: **idêntica** ao oficial (mesmo tamanho e hash) |
 | Codificação | ASCII puro, sem BOM, CRLF |
 | Origem | gerador https://schneegans.de/windows/unattend-generator/ via `4-gerador\build.ps1` + scripts de `3-fontes` |
-| Situação | **Aprovado para uso** (revisão 3 aprovada em VM em 10/12/2026) |
+| Situação | **Aprovado para uso** (revisão 3 aprovada em VM em 10/12/2026; revisão 4, troca para o uBlock Origin Lite, com teste em VM pendente: W10-08) |
 
 ## 2. Relação com o projeto do Windows 11
 
@@ -58,13 +58,13 @@ Diferença de processo: aqui o XML gerado pelo build **já é o oficial**. O ata
 | W10-F12 | Edge com sugestões de pesquisa | Igual à F-193 do Windows 11: política recomendada `SearchSuggestEnabled=1` | VM-A (revisão 2) |
 | W10-F13 | Painel de progresso não congela com clique | O `Progresso.ps1` desliga a "Edição Rápida" do console do Windows 10 (conhost) só na janela do painel. Com ela ligada, um clique na janela entra em modo de seleção e congela a tela (a instalação continuava; só o painel parava, como visto pelo usuário). No Windows 11 o painel abre no Terminal, que não tem esse problema | VM-A (revisão 2) |
 
-| W10-F14 | Edge otimizado | Igual às F-200 a F-205 do Windows 11 (revisão 9): 76 políticas travadas (sem IA, desempenho, sem recursos desnecessários, login bloqueado, privacidade com diagnóstico 0), Google por `ManagedSearchEngines`, sugestões recomendadas, uBlock Origin e Fluent New Tab automáticas. Mesmo bloco no `Sistema-Extra.cmd` | VM-A (revisão 3) |
+| W10-F14 | Edge otimizado | Igual às F-200 a F-205 do Windows 11 (revisão 9): 76 políticas travadas (sem IA, desempenho, sem recursos desnecessários, login bloqueado, privacidade com diagnóstico 0), Google por `ManagedSearchEngines`, sugestões recomendadas, uBlock Origin Lite (desde a revisão 4; antes, o uBlock Origin clássico, que deixou de instalar por ser Manifest V2) e Fluent New Tab automáticas. Mesmo bloco no `Sistema-Extra.cmd` | VM-A (revisão 3) |
 
 Legenda: **VM-A** = aprovado no teste em VM da seção 5; **XML** = conferido no arquivo, falta a VM.
 
 ## 4. Verificador
 
-`5-testes\Verificar.ps1`: **87 verificações** (82 na revisão 1; a revisão 2 somou "Edge com sugestões de pesquisa" e "Atalho Ativar avisa se faltar o Office"; a revisão 3 somou "Edge otimizado", "Google como buscador" e "uBlock Origin e Fluent New Tab"). Em relação às 83 do Windows 11:
+`5-testes\Verificar.ps1`: **87 verificações** (82 na revisão 1; a revisão 2 somou "Edge com sugestões de pesquisa" e "Atalho Ativar avisa se faltar o Office"; a revisão 3 somou "Edge otimizado", "Google como buscador" e "uBlock Origin e Fluent New Tab", que na revisão 4 virou "uBlock Origin Lite e Fluent New Tab"). Em relação às 83 do Windows 11:
 - saíram barra à esquerda, Finalizar tarefa, DoH, menu clássico, pastas do Iniciar, Galeria e sudo; a lista de políticas perdeu as 2 de Widgets (22 itens) e o pacote A perdeu Recall/Click to Do, Paint, Bloco de Notas, `HideRecommendedSection` e `RunAsPPL` (16 itens);
 - entraram 6 verificações "Win10:" (W10-F02, F04, F05, F06, build 19045, F08);
 - "Iniciar sem Mais usados/Recentes" passou a olhar `Start_TrackProgs`;
@@ -100,6 +100,7 @@ Artefato: revisão 2 (SHA-256 `F8EB4DA2...ADB200C8`), em VM nova `Teste-W10`, co
 | W10-04 | Documentação | **Resolvido** (este documento, o guia e o roteiro) |
 | W10-06 | Revisão 2 (W10-F10 a W10-F13) | **Resolvido:** aprovado no teste em VM de 10/12/2026 (seção 5.1). |
 | W10-07 | Revisão 3: Edge otimizado (W10-F14) | **Resolvida em 10/12/2026:** testada pelo usuário em VM; tudo funcionando. |
+| W10-08 | Revisão 4: uBlock Origin Lite no lugar do uBlock Origin (W10-F14) | **Pendente:** o usuário viu em 14/12/2026 que o uBlock Origin não instalava (só a Fluent New Tab); revisão validada no arquivo, falta a VM. |
 | W10-05 | Proteção do LSA no Windows 10 (`RunAsPPL=1`, com trava UEFI) | Aberto, decisão do usuário |
 
 ## 7. Histórico
@@ -112,3 +113,4 @@ Artefato: revisão 2 (SHA-256 `F8EB4DA2...ADB200C8`), em VM nova `Teste-W10`, co
 | 10/12/2026 | Revisão 2 aprovada em VM (seção 5.1); W10-06 resolvida. |
 | 10/12/2026 | Revisão 3: Edge otimizado (W10-F14), igual à revisão 9 do Windows 11. Verificador com 87 verificações. Revisão 2 guardada em `9-legado\revisao-2`. Teste em VM pendente (W10-07). |
 | 10/12/2026 | Revisão 3 aprovada em VM pelo usuário; W10-07 resolvida. |
+| 14/12/2026 | Revisão 4: uBlock Origin Lite no lugar do uBlock Origin (igual à revisão 10 do Windows 11). Verificador continua com 87. Revisão 3 guardada em `9-legado\revisao-3`. Teste em VM pendente (W10-08). |

@@ -54,7 +54,7 @@ As configurações do gerador são idênticas na base e no oficial; a lista comp
 - O comentário no topo de cada XML contém a URL completa do gerador; ao procurar ou trocar texto, ele aparece como segunda ocorrência (escapada).
 - O build sobrescreve `4-gerador\q3.txt` mesmo quando o download falha.
 - Windows PowerShell 5.1: `$PSScriptRoot` não está disponível dentro do bloco `param`; calcule caminhos depois dele.
-- `bancada\windows-11` (na raiz do windows-clean, fora do GitHub) é a bancada usada pela VM; o roteiro aponta para ela (hoje com o oficial como `autounattend.xml` e a `verificar9.iso`). A cópia antiga dela está em `9-legado\`.
+- `bancada\windows-11` (na raiz do windows-clean, fora do GitHub) é a bancada usada pela VM; o roteiro aponta para ela (hoje com o oficial como `autounattend.xml` e a `verificar10.iso`). A cópia antiga dela está em `9-legado\`.
 
 ## Validação
 
@@ -72,6 +72,7 @@ As configurações do gerador são idênticas na base e no oficial; a lista comp
 
 ## Pendências
 
-Projeto **finalizado** em 10/12/2026 (revisão 9, Edge otimizado, aprovada em VM). A versão para Windows 10 Pro 22H2 é o projeto irmão `..\windows-10` (com o próprio CLAUDE.md).
+Projeto **finalizado** em 10/12/2026 (revisão 9, Edge otimizado, aprovada em VM). Revisão 10 (14/12/2026): uBlock Origin Lite no lugar do uBlock Origin; teste em VM pendente. A versão para Windows 10 Pro 22H2 é o projeto irmão `..\windows-10` (com o próprio CLAUDE.md).
 
+- L-12: testar a revisão 10 em VM: o uBlock Origin Lite tem que aparecer em `edge://extensions`.
 - L-05: variante sem requisitos fora de uso (teste em VM suspenso).

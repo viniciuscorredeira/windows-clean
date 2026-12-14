@@ -258,7 +258,7 @@ O objetivo é que ninguém precise instalar outro navegador.
 | F-202 | Edge leve e limpo | Não abre com o Windows nem fica escondido; abas dormem após 5 min; sem compras, jogos, Rewards, propagandas e notícias. | ✅ | ✅ |
 | F-203 | Sem login de conta | As configurações valem sempre; favoritos vão por exportar/importar. | ✅ | ✅ |
 | F-204 | Privacidade | Diagnóstico desligado, "Não rastrear", prevenção de rastreamento Equilibrada. | ✅ | ✅ |
-| F-205 | Extensões automáticas | **uBlock Origin** (bloqueia anúncios) e **Fluent New Tab** (nova guia limpa), direto da loja do Edge. | ✅ | ✅ |
+| F-205 | Extensões automáticas | **uBlock Origin Lite** (bloqueia anúncios e rastreadores) e **Fluent New Tab** (nova guia limpa), direto da loja do Edge. | ✅ | ✅ |
 
 ## 17. 🪟 Só no Windows 10
 

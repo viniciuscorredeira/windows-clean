@@ -158,7 +158,7 @@ if ($edgeErr) { '   diferentes: ' + ($edgeErr -join ', ') }
 $mse = "$(Get-Reg $edgeK ManagedSearchEngines)"
 Show-Check 'Edge: Google como buscador padrao' ($mse -match '"is_default":true' -and $mse -match 'www\.google\.com/search')
 $fl = @((Get-ItemProperty "$edgeK\ExtensionInstallForcelist" -ErrorAction SilentlyContinue).PSObject.Properties | Where-Object { $_.Name -match '^\d+$' } | ForEach-Object { ($_.Value -split ';')[0] })
-Show-Check 'Edge: uBlock Origin e Fluent New Tab' ($fl -contains 'odfafepnkmbhccpbejgmiehpchacaeak' -and $fl -contains 'hcohjkajcimobdddlnfnfhdfnbapondc')
+Show-Check 'Edge: uBlock Origin Lite e Fluent New Tab' ($fl -contains 'cimighlppcgcoapaliogpjjdehbnofhn' -and $fl -contains 'hcohjkajcimobdddlnfnfhdfnbapondc')
 Show-Check 'Edge com sugestoes de pesquisa (recomendado)' ((Get-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Edge\Recommended' SearchSuggestEnabled) -eq 1)
 Show-Check 'Atalho Ativar avisa se faltar o Office' ((Get-Content 'C:\ProgramData\PosFormatacao\AtivarWindowsOffice.ps1' -Raw -ErrorAction SilentlyContinue) -match 'Office ainda nao esta instalado')
 Show-Check 'Edge sem boas-vindas e sem pre-carga' ((Get-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Edge' HideFirstRunExperience) -eq 1 -and (Get-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Edge\Recommended' StartupBoostEnabled) -eq 0)

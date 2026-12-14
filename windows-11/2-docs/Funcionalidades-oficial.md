@@ -249,4 +249,4 @@ Windows 11 Pro instalado e configurado sem intervenção, para um PC de **progra
 | ⚡ | F-202 | Edge leve e limpo | Não fica aberto escondido, abas paradas dormem, sem compras, jogos, propagandas e notícias. | 🧪 |
 | 🔒 | F-203 | Sem login de conta | Ninguém conecta conta Microsoft no Edge; favoritos vão por exportar/importar. | 🧪 |
 | 🛡️ | F-204 | Privacidade no Edge | Diagnóstico desligado, "Não rastrear" e prevenção de rastreamento Equilibrada. | 🧪 |
-| 🧩 | F-205 | Extensões automáticas | uBlock Origin e Fluent New Tab já vêm instaladas (o uBlock usa um formato antigo e pode ser desligado pelo Edge). | 🧪 |
+| 🧩 | F-205 | Extensões automáticas | uBlock Origin Lite e Fluent New Tab já vêm instaladas (Lite desde a revisão 10, porque o uBlock Origin clássico deixou de instalar). | 📄 |

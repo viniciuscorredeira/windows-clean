@@ -94,17 +94,17 @@ Ficaram de fora de propósito:
 
 Ficaram de propósito: Windows Hello (necessário para o PIN), Recursos de Mídia (jogos dependem), Cliente OpenSSH (Git/SSH), Ferramenta de Captura (Print Screen), Terminal, Bloco de Notas, Calculadora, Fotos e Paint.
 
-**Edge otimizado (revisão 9):** o Edge já vem pronto para ser o navegador do dia a dia, sem precisar instalar outro:
+**Edge otimizado (revisões 9 e 10):** o Edge já vem pronto para ser o navegador do dia a dia, sem precisar instalar outro:
 - sem Copilot, barra lateral e IA; sem compras, jogos, propagandas e notícias na nova guia;
 - **Google** como buscador da barra de endereço, com sugestões enquanto você digita;
 - leve: não fica aberto escondido, não abre com o Windows, abas paradas há 5 minutos dormem;
 - privacidade: diagnóstico desligado, "Não rastrear" e prevenção de rastreamento Equilibrada;
-- extensões **uBlock Origin** (bloqueia anúncios) e **Fluent New Tab** (nova guia limpa) instaladas sozinhas. Dá para desligar, não desinstalar;
+- extensões **uBlock Origin Lite** (bloqueia anúncios e rastreadores) e **Fluent New Tab** (nova guia limpa) instaladas sozinhas. Dá para desligar, não desinstalar;
 - **login de conta bloqueado:** não dá para entrar com conta Microsoft no Edge, então não há sincronização. Antes de formatar, exporte os favoritos (Ctrl+Shift+O → "..." → Exportar favoritos) e depois importe.
 
 O Edge mostra "Seu navegador é gerenciado pela sua organização": é normal, é como o Windows indica as políticas. As opções travadas aparecem em cinza nas configurações; a lista completa está em `edge://policy`.
 
-**Atenção:** o uBlock Origin usa um formato antigo de extensão (Manifest V2), que a Microsoft deixou de suportar no Edge doméstico em novembro de 2026. Se o Edge desligá-lo, ele não volta; a troca é o **uBlock Origin Lite**.
+**Por que o uBlock Origin Lite:** o uBlock Origin clássico usa um formato antigo de extensão (Manifest V2) que o Edge doméstico deixou de instalar em novembro de 2026. O Lite é do mesmo autor, no formato novo, e bloqueia anúncios e rastreadores do mesmo jeito para o uso comum.
 ## 4. Riscos que sobram
 
 Nenhum deles impede o uso do PC.
@@ -276,7 +276,7 @@ Para a VM, o PC precisa de folga de RAM e disco: a VM usa 8 GB de RAM, 4 núcleo
    **Conferência automática:** no PowerShell do **seu PC** (Administrador), troque o DVD do XML pelo ISO do verificador:
 
    ```powershell
-   Get-VMDvdDrive -VMName Teste-XML | Where-Object Path -like '*autounattend.iso' | Set-VMDvdDrive -Path "$env:USERPROFILE\Documents\Projetos\windows-clean\bancada\windows-11\verificar9.iso"
+   Get-VMDvdDrive -VMName Teste-XML | Where-Object Path -like '*autounattend.iso' | Set-VMDvdDrive -Path "$env:USERPROFILE\Documents\Projetos\windows-clean\bancada\windows-11\verificar10.iso"
    ```
 
    Dentro da VM, abra o PowerShell como Administrador e rode:

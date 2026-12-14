@@ -53,7 +53,7 @@ Quando o instalador do Windows encontra um arquivo chamado `autounattend.xml` na
 | 🎮 **Jogos** | Modo de Jogo, agendamento de GPU por hardware, VRR em janela, mouse sem aceleração, Integridade da Memória desligada, USB e PCIe sem economia de energia, sem Game DVR. |
 | 👨‍💻 **Programação** | Modo de desenvolvedor, caminhos longos, `sudo` (Windows 11), PowerShell liberado, `ssh-agent` ligado para o Git, NTFS mais rápido para `node_modules`, WSL + Ubuntu em dois cliques. |
 | 🔒 **Privacidade** | Telemetria no mínimo, sem ID de anúncio, sem histórico de atividades, sem Bing no Iniciar, sem coleta de escrita e voz, DNS do Google criptografado (Windows 11). |
-| 🌐 **Edge pronto para uso** | Sem IA, Google como buscador, leve, sem propaganda, com **uBlock Origin** e **Fluent New Tab** já instalados. |
+| 🌐 **Edge pronto para uso** | Sem IA, Google como buscador, leve, sem propaganda, com **uBlock Origin Lite** e **Fluent New Tab** já instalados. |
 | 🧹 **Manutenção** | Limpeza diária de arquivos temporários às 14:00, sem mexer no que acelera o PC. |
 | 🛡️ **Segurança mantida** | Windows Update e Defender continuam ligados; drivers vulneráveis bloqueados. A única proteção desligada é a Integridade da Memória, por desempenho (veja os [avisos](#avisos-importantes)). |
 
@@ -68,7 +68,7 @@ Quando o instalador do Windows encontra um arquivo chamado `autounattend.xml` na
 | 📘 Guia | [Guia de formatação](windows-11/2-docs/Guia-Formatacao.md) | [Guia de formatação](windows-10/2-docs/Guia-Formatacao.md) |
 | 🧾 Especificação | [Especificação funcional](windows-11/2-docs/Especificacao-Funcional.md) | [Especificação funcional](windows-10/2-docs/Especificacao-Funcional.md) |
 | 💻 Requisitos | TPM 2.0 e Secure Boot (requisitos normais do 11) | Qualquer PC que rode o 10 |
-| ✅ Situação | Revisão 9, aprovada em VM | Revisão 3, aprovada em VM |
+| ✅ Situação | Revisão 10 (só troca a extensão de anúncios da revisão 9, aprovada em VM) | Revisão 4 (só troca a extensão de anúncios da revisão 3, aprovada em VM) |
 | ⚠️ Atenção | — | O Windows 10 **não recebe mais atualizações de segurança** |
 
 **Na dúvida, use o Windows 11.**
@@ -124,7 +124,7 @@ flowchart LR
 - **Atalho "Ativar o Windows + Office":** ele baixa e executa o script do projeto de terceiros [Microsoft Activation Scripts](https://github.com/massgravel/Microsoft-Activation-Scripts) (`get.activated.win`). **Não é da Microsoft**, ativar sem licença válida pode violar os termos de uso do Windows e do Office, e a responsabilidade é de quem usa. Nada roda sem você clicar e confirmar com **S**. Se você tem licença própria, ignore ou apague o atalho.
 - **Papel de parede:** a imagem padrão (Kame House, de Dragon Ball) é de terceiros e os direitos são dos seus autores. Para trocar, substitua o [`4-gerador/assets/PapelDeParede.jpg`](windows-11/4-gerador/assets/PapelDeParede.jpg) da versão e siga a seção "Trocar o papel de parede" do `CLAUDE.md` dela (no Windows 11, o XML oficial precisa de um passo a mais).
 - **Integridade da Memória (VBS/HVCI) fica desligada** para ganhar desempenho em jogos. É uma troca consciente: menos uma camada de proteção contra ataques ao kernel.
-- **uBlock Origin:** usa o formato antigo de extensão (Manifest V2), que o Edge doméstico parou de suportar em novembro de 2026. Se o Edge desligá-lo, use o **uBlock Origin Lite**.
+- **Bloqueador de anúncios:** vem o **uBlock Origin Lite**. O uBlock Origin clássico usa um formato antigo de extensão (Manifest V2) que o Edge doméstico deixou de instalar em novembro de 2026.
 - **Windows 10:** sem atualizações de segurança desde o fim do suporte. Use o 11 sempre que o PC permitir.
 
 ## ❓ Perguntas frequentes
@@ -216,5 +216,5 @@ O `CLAUDE.md` de cada versão explica o fluxo completo, as armadilhas conhecidas
 ## 🙏 Créditos e licença
 
 - Base do XML: [Unattend Generator](https://schneegans.de/windows/unattend-generator/), de Christoph Schneegans.
-- Extensões instaladas no Edge: [uBlock Origin](https://github.com/gorhill/uBlock) e [Fluent New Tab](https://microsoftedge.microsoft.com/addons/detail/fluent-new-tab/hcohjkajcimobdddlnfnfhdfnbapondc), de seus respectivos autores.
+- Extensões instaladas no Edge: [uBlock Origin Lite](https://github.com/uBlockOrigin/uBOL-home) e [Fluent New Tab](https://microsoftedge.microsoft.com/addons/detail/fluent-new-tab/hcohjkajcimobdddlnfnfhdfnbapondc), de seus respectivos autores.
 - Código e documentação deste repositório: [licença MIT](LICENSE). Marcas e softwares de terceiros pertencem aos seus donos.

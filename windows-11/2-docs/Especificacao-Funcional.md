@@ -6,13 +6,13 @@
 |---|---|
 | Documento | QA-AUTOUNATTEND-001 |
 | Artefato | `autounattend-oficial.xml` (até 10/12/2026: `autounattend-dev-games-com-atalho-windows-office.xml`) |
-| Tamanho | 542.558 bytes |
-| SHA-256 | `CE304ECD94A79D51A36800187997015CB2878155995194215D6D4E1456DB695A` |
+| Tamanho | 542.589 bytes |
+| SHA-256 | `B31CD506496377C55C32B93514B0647FCF16077CC2EEA7F297AFA8C7609055B4` |
 | Plataforma | Windows 11 Pro, x64, UEFI com TPM 2.0 e Secure Boot |
 | Mídia validada | ISO oficial em inglês (EUA), build 26300 |
 | Data | 10/12/2026 |
 | Elaborado por | Equipe de Qualidade |
-| Situação | **Aprovado para uso** (revisão 9 aprovada em VM em 10/12/2026) |
+| Situação | **Aprovado para uso** (revisão 9 aprovada em VM em 10/12/2026; revisão 10, troca para o uBlock Origin Lite, com teste em VM pendente: L-12) |
 
 ---
 
@@ -56,7 +56,7 @@ Este documento lista todas as funcionalidades do arquivo `autounattend-oficial.x
 
 | Componente | Função |
 |---|---|
-| `autounattend-oficial.xml` | Arquivo de resposta oficial (o único em `1-pendrive`): 7 fases do Windows Setup e 26 arquivos embutidos (inclui o papel de parede e os 3 scripts do pacote A). É a base gerada pelo `build.ps1` (`4-gerador\base\base-gerada.xml`, 541.452 bytes, SHA-256 `BC9A8D1C9BBBEDEF304F41A5DF1FCE6C95E9C73F1FBD9950147C3C8707C1C8C4`) mais o atalho "Ativar o Windows + Office" (baixa e executa get.activated.win após confirmação S/N; não validado). |
+| `autounattend-oficial.xml` | Arquivo de resposta oficial (o único em `1-pendrive`): 7 fases do Windows Setup e 26 arquivos embutidos (inclui o papel de parede e os 3 scripts do pacote A). É a base gerada pelo `build.ps1` (`4-gerador\base\base-gerada.xml`, 541.483 bytes, SHA-256 `EE67DD628FD904B62DB40C9A2EBE4BBE641843461310F7F9BC12644DE271BC61`) mais o atalho "Ativar o Windows + Office" (baixa e executa get.activated.win após confirmação S/N; não validado). |
 | `PosInternet.ps1` (embutido) | Rotina pós-internet: espera a rede, instala os runtimes e o Office e aplica os ajustes de rede. Roda escondida, como tarefa agendada. |
 | `Progresso.ps1` (embutido) | Painel "Configurando seu PC": mostra o andamento da rotina pós-internet. Só lê o estado, então fechá-lo não interrompe nada. |
 | `InstalarPortugues.ps1` (gerado) | Instalador opcional do pacote de idioma Português (Brasil). |
@@ -337,7 +337,7 @@ Pedida pelo usuário em 10/12/2026, a partir do arquivo `Edge-Otimizar.reg` que 
 | F-202 | Edge leve e limpo | Desempenho (não roda escondido, não abre com o Windows, abas dormem em 5 min, abas de fundo gastam menos CPU, aceleração de hardware, vídeo automático limitado, sem barra de pesquisa na área de trabalho) e 35 políticas de recursos desnecessários (compras, Rewards, jogo do surf, Workspaces, tela dividida, Drop, compartilhar, pesquisa visual, mini menu, Office, Família, Acrobat, celular, nova guia sem conteúdo, atalhos e fundo, propagandas, dicas, boas-vindas e importação). |
 | F-203 | Login de conta bloqueado | `BrowserSignin=0` e `ImplicitSignInEnabled=0` (decisão do usuário): as políticas valem sempre, porque perfis com conta Microsoft pessoal ignoram boa parte delas. Sem sincronização; favoritos vão por exportar/importar `.html`. |
 | F-204 | Privacidade no Edge | Diagnóstico **desligado** (0, decisão do usuário; o `.reg` dele usava 1), sem telemetria de pesquisas e URLs, sem histórico na pesquisa do Windows, corretor local, só configurações da Microsoft (sem experimentos), páginas de erro sem serviço web, "Não rastrear" e prevenção de rastreamento Equilibrada. |
-| F-205 | Extensões automáticas | `ExtensionInstallForcelist` com **uBlock Origin** (`odfafepnkmbhccpbejgmiehpchacaeak`) e **Fluent New Tab** (`hcohjkajcimobdddlnfnfhdfnbapondc`), da loja do Edge (o único lugar permitido em PC fora de domínio). A pessoa pode desligar, não desinstalar. **Risco aceito pelo usuário:** o uBlock Origin usa o formato antigo Manifest V2, e a Microsoft encerrou o suporte a ele no Edge doméstico em novembro de 2026; ele pode ficar desligado sem opção de religar. O PopUpOFF ficou de fora (só existe na loja do Chrome). |
+| F-205 | Extensões automáticas | `ExtensionInstallForcelist` com **uBlock Origin Lite** (`cimighlppcgcoapaliogpjjdehbnofhn`, desde a revisão 10) e **Fluent New Tab** (`hcohjkajcimobdddlnfnfhdfnbapondc`), da loja do Edge (o único lugar permitido em PC fora de domínio). A pessoa pode desligar, não desinstalar. **Revisão 10:** até a revisão 9 era o uBlock Origin clássico (`odfafepnkmbhccpbejgmiehpchacaeak`, formato antigo Manifest V2); a Microsoft encerrou esse formato no Edge doméstico em novembro de 2026 e o usuário confirmou que ele deixou de instalar (Windows 10, 14/12/2026), então foi trocado pelo uBlock Origin Lite (mesmo autor, Manifest V3). O PopUpOFF ficou de fora (só existe na loja do Chrome). |
 
 Ficaram de fora: 3 políticas que não existem (`CommercialCopilotContextMenuEnabled`, `CopilotCoworkToolActionsEnabled`, `CopilotAddressBarSuggestionsEnabled`) e 6 obsoletas (`WebWidgetAllowed`, `EdgeWalletCheckoutEnabled`, `WalletDonationEnabled`, `AllowGamesMenu`, `MicrosoftOfficeMenuEnabled`, `PromotionalTabsEnabled`). Tudo é política obrigatória (travada nas configurações), por decisão do usuário, menos as sugestões de pesquisa.
 
@@ -469,6 +469,7 @@ Artefato: `autounattend-oficial.xml` (revisão 8, SHA-256 `73027063...9733FFB4C`
 | L-09 | Revisão 7: limpeza diária (F-190) | **Resolvido:** aprovado no teste em VM de 10/12/2026 (seção 8.7). |
 | L-10 | Revisão 8 (F-191 a F-193) | **Resolvido:** aprovado no teste em VM de 10/12/2026 (seção 8.8). |
 | L-11 | Revisão 9: Edge otimizado (F-200 a F-205) | **Resolvida em 10/12/2026:** testada pelo usuário em VM no Windows 11 e no Windows 10; tudo funcionando. |
+| L-12 | Revisão 10: uBlock Origin Lite no lugar do uBlock Origin (F-205) | **Pendente:** validada no arquivo; falta conferir na VM que o uBlock Origin Lite aparece em `edge://extensions`. |
 | L-05 | Variante sem requisitos (Apêndice A) | **Pendente:** validada só na revisão estática; falta a instalação em VM sem TPM e sem Secure Boot. |
 
 ## 10. Histórico de revisões
@@ -495,6 +496,7 @@ Artefato: `autounattend-oficial.xml` (revisão 8, SHA-256 `73027063...9733FFB4C`
 | 10/12/2026 | Revisão 8 aprovada em VM (seção 8.8); L-10 resolvida. |
 | 10/12/2026 | Revisão 9: Edge otimizado (F-200 a F-205), a partir do `Edge-Otimizar.reg` do usuário: 76 políticas travadas, Google, sugestões recomendadas e 2 extensões automáticas. Verificador com 88 verificações. Revisão 8 guardada em `9-legado\revisao-8`. Teste em VM pendente (L-11). |
 | 10/12/2026 | Revisão 9 aprovada em VM pelo usuário (Windows 11 e Windows 10); L-11 resolvida. |
+| 14/12/2026 | Revisão 10: uBlock Origin Lite (`cimighlppcgcoapaliogpjjdehbnofhn`) no lugar do uBlock Origin, que deixou de instalar por ser Manifest V2 (F-205). Verificador com a checagem trocada (continua com 88). Revisão 9 guardada em `9-legado\revisao-9`. Teste em VM pendente (L-12). |
 
 ## Apêndice A: variante sem requisitos (fora de uso)
 

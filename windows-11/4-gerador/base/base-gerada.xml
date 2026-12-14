@@ -742,9 +742,9 @@ reg.exe add "HKLM\SOFTWARE\Policies\Microsoft\Edge" /v AlternateErrorPagesEnable
 reg.exe add "HKLM\SOFTWARE\Policies\Microsoft\Edge" /v ResolveNavigationErrorsUseWebService /t REG_DWORD /d 0 /f
 reg.exe add "HKLM\SOFTWARE\Policies\Microsoft\Edge" /v ConfigureDoNotTrack /t REG_DWORD /d 1 /f
 reg.exe add "HKLM\SOFTWARE\Policies\Microsoft\Edge" /v TrackingPrevention /t REG_DWORD /d 2 /f
-rem Extensoes instaladas sozinhas da loja do Edge (a pessoa pode desligar, nao desinstalar): uBlock Origin e Fluent New Tab
-rem (o uBlock Origin usa o formato antigo Manifest V2; decisao do usuario de manter mesmo assim)
-reg.exe add "HKLM\SOFTWARE\Policies\Microsoft\Edge\ExtensionInstallForcelist" /v 1 /t REG_SZ /d "odfafepnkmbhccpbejgmiehpchacaeak;https://edge.microsoft.com/extensionwebstorebase/v1/crx" /f
+rem Extensoes instaladas sozinhas da loja do Edge (a pessoa pode desligar, nao desinstalar): uBlock Origin Lite e Fluent New Tab
+rem (uBlock Origin Lite no lugar do uBlock Origin desde dez/2026: o Edge domestico nao instala mais extensoes Manifest V2)
+reg.exe add "HKLM\SOFTWARE\Policies\Microsoft\Edge\ExtensionInstallForcelist" /v 1 /t REG_SZ /d "cimighlppcgcoapaliogpjjdehbnofhn;https://edge.microsoft.com/extensionwebstorebase/v1/crx" /f
 reg.exe add "HKLM\SOFTWARE\Policies\Microsoft\Edge\ExtensionInstallForcelist" /v 2 /t REG_SZ /d "hcohjkajcimobdddlnfnfhdfnbapondc;https://edge.microsoft.com/extensionwebstorebase/v1/crx" /f
 rem Servicos em segundo plano sem uso neste perfil
 sc.exe config DiagTrack start= disabled

@@ -9,7 +9,7 @@ Testa o `1-pendrive\autounattend-oficial.xml` numa VM Hyper-V antes de formatar 
 - Bancada `bancada\windows-10` (na raiz do windows-clean, fora do GitHub) com:
   - `autounattend.xml` = cópia do `1-pendrive\autounattend-oficial.xml`;
   - `CriarVM-Teste.ps1` e `Verificar.ps1` (de `5-testes`);
-  - `verificar10-r3.iso`: ISO com rótulo **VERIFICAR** contendo só o `Verificar.ps1` (87 verificações).
+  - `verificar10-r4.iso`: ISO com rótulo **VERIFICAR** contendo só o `Verificar.ps1` (87 verificações).
 
 Depois de mudar o XML ou o verificador, copie de novo para a bancada e refaça a ISO do verificador (com nome novo se a antiga estiver presa numa VM).
 
@@ -42,7 +42,7 @@ O nome `Teste-W10` evita conflito com a VM do Windows 11 (`Teste-XML`). Se o Hyp
 No seu PC, troque o DVD do XML pela ISO do verificador:
 
 ```powershell
-Get-VMDvdDrive -VMName Teste-W10 | Where-Object { $_.Path -like '*autounattend.iso' } | Set-VMDvdDrive -Path "$env:USERPROFILE\Documents\Projetos\windows-clean\bancada\windows-10\verificar10-r3.iso"
+Get-VMDvdDrive -VMName Teste-W10 | Where-Object { $_.Path -like '*autounattend.iso' } | Set-VMDvdDrive -Path "$env:USERPROFILE\Documents\Projetos\windows-clean\bancada\windows-10\verificar10-r4.iso"
 ```
 
 Dentro da VM, PowerShell **como Administrador** (a letra pode ser D: ou E:):

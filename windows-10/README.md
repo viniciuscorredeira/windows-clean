@@ -4,7 +4,7 @@ Versão para Windows 10 da pasta `windows-11` (Windows Clean). Mesmas configura�
 
 - 📀 **XML para o pendrive:** `1-pendrive\autounattend-oficial.xml` (copie para a raiz do pendrive como `autounattend.xml`).
 - ⚠️ **Atenção:** o Windows 10 não recebe mais atualizações de segurança da Microsoft. Use sabendo disso.
-- ✅ **Situação:** projeto **finalizado** em 10/12/2026 (revisão 3 aprovada em VM). Histórico: revisão 1 aprovada em VM em 10/12/2026 (81 de 82 verificações OK; só a esperada "Tarefa PosFormatacao registrada" falhou). O atalho "Instalar Português (Brasil)" também funcionou. ✅ Revisão 2 (janela do nome do PC em português, aviso do Office no atalho Ativar, sugestões do Edge, painel que não congela) aprovada em VM no mesmo dia. ✅ Revisão 3 (Edge otimizado: sem IA, Google, leve, sem login de conta, uBlock Origin e Fluent New Tab) aprovada em VM no mesmo dia.
+- ✅ **Situação:** projeto **finalizado** em 10/12/2026 (revisão 3 aprovada em VM). ⏳ Revisão 4 (14/12/2026): uBlock Origin Lite no lugar do uBlock Origin, que deixou de instalar; teste em VM pendente. Histórico: revisão 1 aprovada em VM em 10/12/2026 (81 de 82 verificações OK; só a esperada "Tarefa PosFormatacao registrada" falhou). O atalho "Instalar Português (Brasil)" também funcionou. ✅ Revisão 2 (janela do nome do PC em português, aviso do Office no atalho Ativar, sugestões do Edge, painel que não congela) aprovada em VM no mesmo dia. ✅ Revisão 3 (Edge otimizado: sem IA, Google, leve, sem login de conta, uBlock Origin e Fluent New Tab) aprovada em VM no mesmo dia.
 
 ## O que muda em relação ao Windows 11
 

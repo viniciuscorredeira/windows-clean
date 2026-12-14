@@ -34,17 +34,17 @@ Na prática:
 
 **Igual ao Windows 11:** tema escuro, Desempenho Máximo, USB/PCIe/placa de rede sem economia de energia, HAGS, Modo de Jogo, jogos em janela otimizados, Integridade da Memória desligada, políticas de privacidade, apps removidos (Loja, Xbox, OneDrive, Teams...), ssh-agent automático, limpeza diária de temporários às 14:00, painel de progresso, Visual C++/DirectX/Office automáticos, atalhos opcionais de Português (Brasil) e WSL + Ubuntu, papel de parede.
 
-**Edge otimizado (revisão 3):** o Edge já vem pronto para ser o navegador do dia a dia, sem precisar instalar outro:
+**Edge otimizado (revisões 3 e 4):** o Edge já vem pronto para ser o navegador do dia a dia, sem precisar instalar outro:
 - sem Copilot, barra lateral e IA; sem compras, jogos, propagandas e notícias na nova guia;
 - **Google** como buscador da barra de endereço, com sugestões enquanto você digita;
 - leve: não fica aberto escondido, não abre com o Windows, abas paradas há 5 minutos dormem;
 - privacidade: diagnóstico desligado, "Não rastrear" e prevenção de rastreamento Equilibrada;
-- extensões **uBlock Origin** (bloqueia anúncios) e **Fluent New Tab** (nova guia limpa) instaladas sozinhas. Dá para desligar, não desinstalar;
+- extensões **uBlock Origin Lite** (bloqueia anúncios e rastreadores) e **Fluent New Tab** (nova guia limpa) instaladas sozinhas. Dá para desligar, não desinstalar;
 - **login de conta bloqueado:** não dá para entrar com conta Microsoft no Edge, então não há sincronização. Antes de formatar, exporte os favoritos (Ctrl+Shift+O → "..." → Exportar favoritos) e depois importe.
 
 O Edge mostra "Seu navegador é gerenciado pela sua organização": é normal, é como o Windows indica as políticas. As opções travadas aparecem em cinza nas configurações; a lista completa está em `edge://policy`.
 
-**Atenção:** o uBlock Origin usa um formato antigo de extensão (Manifest V2), que a Microsoft deixou de suportar no Edge doméstico em novembro de 2026. Se o Edge desligá-lo, ele não volta; a troca é o **uBlock Origin Lite**.
+**Por que o uBlock Origin Lite:** o uBlock Origin clássico usa um formato antigo de extensão (Manifest V2) que o Edge doméstico deixou de instalar em novembro de 2026. O Lite é do mesmo autor, no formato novo, e bloqueia anúncios e rastreadores do mesmo jeito para o uso comum.
 ## 3. Riscos que sobram
 
 Os mesmos do Windows 11 (Integridade da Memória desligada, Xbox removido, economia de energia desligada), mais:
