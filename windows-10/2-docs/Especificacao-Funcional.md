@@ -100,7 +100,7 @@ Artefato: revisão 2 (SHA-256 `F8EB4DA2...ADB200C8`), em VM nova `Teste-W10`, co
 | W10-04 | Documentação | **Resolvido** (este documento, o guia e o roteiro) |
 | W10-06 | Revisão 2 (W10-F10 a W10-F13) | **Resolvido:** aprovado no teste em VM de 10/12/2026 (seção 5.1). |
 | W10-07 | Revisão 3: Edge otimizado (W10-F14) | **Resolvida em 10/12/2026:** testada pelo usuário em VM; tudo funcionando. |
-| W10-08 | Revisão 4: uBlock Origin Lite no lugar do uBlock Origin (W10-F14) | **Pendente:** o usuário viu em 14/12/2026 que o uBlock Origin não instalava (só a Fluent New Tab); revisão validada no arquivo, falta a VM. |
+| W10-08 | Revisão 4: uBlock Origin Lite no lugar do uBlock Origin (W10-F14) | **Parcial:** o usuário viu em 14/12/2026 que o uBlock Origin não instalava (só a Fluent New Tab). No mesmo dia, no Windows 10 real dele, o mesmo valor de `ExtensionInstallForcelist` da revisão 4 instalou o uBlock Origin Lite sozinho. Falta só a instalação completa em VM. |
 | W10-05 | Proteção do LSA no Windows 10 (`RunAsPPL=1`, com trava UEFI) | Aberto, decisão do usuário |
 
 ## 7. Histórico

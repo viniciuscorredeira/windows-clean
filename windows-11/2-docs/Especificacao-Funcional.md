@@ -469,7 +469,7 @@ Artefato: `autounattend-oficial.xml` (revisão 8, SHA-256 `73027063...9733FFB4C`
 | L-09 | Revisão 7: limpeza diária (F-190) | **Resolvido:** aprovado no teste em VM de 10/12/2026 (seção 8.7). |
 | L-10 | Revisão 8 (F-191 a F-193) | **Resolvido:** aprovado no teste em VM de 10/12/2026 (seção 8.8). |
 | L-11 | Revisão 9: Edge otimizado (F-200 a F-205) | **Resolvida em 10/12/2026:** testada pelo usuário em VM no Windows 11 e no Windows 10; tudo funcionando. |
-| L-12 | Revisão 10: uBlock Origin Lite no lugar do uBlock Origin (F-205) | **Pendente:** validada no arquivo; falta conferir na VM que o uBlock Origin Lite aparece em `edge://extensions`. |
+| L-12 | Revisão 10: uBlock Origin Lite no lugar do uBlock Origin (F-205) | **Parcial:** validada no arquivo; em 14/12/2026 o mesmo valor de `ExtensionInstallForcelist` instalou o uBlock Origin Lite no Windows 10 real do usuário. Falta conferir numa VM do Windows 11 que ele aparece em `edge://extensions`. |
 | L-05 | Variante sem requisitos (Apêndice A) | **Pendente:** validada só na revisão estática; falta a instalação em VM sem TPM e sem Secure Boot. |
 
 ## 10. Histórico de revisões
